@@ -78,8 +78,9 @@ function duration(minutes) {
 }
 
 function planHTML() {
+  const minutesIndex = state.mode === 3 ? 2 : 3;
   return sessions.map((day,i) => {
-    const minutes = day.reduce((sum, item) => sum + item[state.mode],0);
+    const minutes = day.reduce((sum, item) => sum + item[minutesIndex],0);
     return `<div class="day panel">
       <div class="day-head"><h3>Ngày ${i+1} · ${i ? "Hoàn tất và luyện đề" : "Tập các bước tính"}</h3><span>${duration(minutes)}</span></div>
       ${day.map(([id,target,normal,quick,title,description]) => `<div class="plan-row">
