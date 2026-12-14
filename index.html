@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lộ trình ôn Phương pháp tính trong hai ngày, với 7 chương, mô phỏng và đề luyện tập.">
+  <meta name="color-scheme" content="light">
+  <title>Sổ tay Phương pháp tính</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="plots.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#lo-trinh"><span class="brand-icon" aria-hidden="true">∫</span><span>Sổ tay <strong>Phương pháp tính</strong></span></a>
+      <nav aria-label="Trang học">
+        <a href="#lo-trinh" data-nav="lo-trinh">Lộ trình</a>
+        <a href="#chuong" data-nav="chuong">7 chương</a>
+        <a href="#mo-phong" data-nav="mo-phong">Mô phỏng</a>
+        <a href="#luyen" data-nav="luyen">Luyện đề</a>
+      </nav>
+      <button class="progress-link" type="button" data-action="open-progress"><span aria-hidden="true">◕</span><span id="header-progress">0/7 chương</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="noi-dung" tabindex="-1">
+    <noscript>Hãy bật JavaScript của trình duyệt để xem lộ trình, mô phỏng và câu hỏi.</noscript>
+  </main>
+  <footer class="wrap footer">
+    <span>Phương pháp tính · Sổ tay ôn tập</span>
+    <button class="plain" type="button" data-action="open-progress">Lưu hoặc chuyển tiến độ ↗</button>
+  </footer>
+  <dialog id="progress-dialog" aria-labelledby="progress-title">
+    <div class="dialog-head">
+      <h2 id="progress-title">Tiến độ của bạn</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Đóng">×</button></form>
+    </div>
+    <p id="progress-summary"></p>
+    <progress id="dialog-progress" max="7" value="0" aria-label="Chương đã học"></progress>
+    <p>Tiến độ và ghi chú nằm trong trình duyệt này. Để chuyển thiết bị, tải bản sao xuống rồi nhập tệp đó trên thiết bị kia. Bản nhập sẽ gộp những mục đã hoàn thành và ưu tiên ghi chú trong tệp nếu hai bản cùng có ghi chú.</p>
+    <div class="actions">
+      <button class="button primary" data-action="export">Tải bản sao</button>
+      <button class="button secondary" data-action="import">Nhập bản sao</button>
+    </div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <p id="import-status" role="status"></p>
+  </dialog>
+  <p id="status" class="visually-hidden" role="status"></p>
+</body>
+</html>
