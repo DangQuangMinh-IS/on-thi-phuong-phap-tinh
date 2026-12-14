@@ -113,7 +113,15 @@ canvas { display: block; width: 100%; height: 252px; }
 .stack { display: grid; gap: 13px; min-width: 0; }
 .method h3 { margin-bottom: 3px; }
 .method p { margin: 10px 0; }
-.method .formula { display: block; padding: 12px 13px; white-space: normal; overflow-wrap: anywhere; background: #f5eaf0; color: #4c2645; border-radius: 9px; font: 1.05rem/1.55 var(--serif); }
+.formula { display: block; padding: 12px 13px; white-space: normal; overflow-wrap: anywhere; background: #f5eaf0; color: #4c2645; border-radius: 9px; font: 1.05rem/1.55 var(--serif); }
+.memory-map { margin-bottom: 19px; }
+.memory-map > p { margin: 8px 0 14px; max-width: 77ch; }
+.memory-steps { padding-left: 1.4rem; margin: 0 0 13px; }
+.memory-steps li::marker { color: var(--rose); font-weight: 750; }
+.memory-steps details { margin-top: 4px; padding-top: 4px; }
+.memory-steps .formula { margin: 4px 0 0; padding: 6px 10px; }
+.memory-steps p, .memory-example p { margin: 5px 0 9px; max-width: 85ch; }
+.memory-map .memory-reminder { padding: 11px 13px; max-width: none; background: #fae9e1; border-radius: 9px; }
 details { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 9px; }
 summary { font-weight: 700; color: var(--plum); cursor: pointer; padding-block: 5px; }
 .method details p, .mock-card details p { margin: 8px 0 0; }

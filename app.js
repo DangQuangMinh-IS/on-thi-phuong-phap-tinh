@@ -149,6 +149,20 @@ function intro(title, description) {
   return `<header class="page-intro"><h1>${title}</h1><p>${description}</p></header>`;
 }
 
+function memoryMap({prompt,steps,reminder,example}) {
+  return `<section class="panel memory-map" aria-labelledby="memory-title">
+    <h2 id="memory-title">Từ độ lệch đến công thức sai số</h2>
+    <p>${prompt}</p>
+    <ol class="memory-steps">
+      ${steps.map(([label,formula,reason]) => `<li>
+        <details><summary><strong>${label}</strong><span class="formula">${formula}</span></summary><p>${reason}</p></details>
+      </li>`).join("")}
+    </ol>
+    <p class="memory-reminder"><strong>Tự nhắc</strong> · ${reminder}</p>
+    <details class="memory-example"><summary>${example[0]}</summary><p>${example[1]}</p><p><strong>Đối chiếu cách suy</strong> · ${example[2]}</p></details>
+  </section>`;
+}
+
 function chapterPage(chapter) {
   const plot = Object.keys(plotModes).find(key => plotModes[key].chapter === chapter.id);
   return `<a class="back" href="#chuong">← Bản đồ 7 chương</a>
@@ -156,6 +170,7 @@ function chapterPage(chapter) {
       <div class="context">Chương ${chapter.id} · ${chapter.tag}</div>
       <h1>${chapter.name}</h1><p>${chapter.cue}</p>
     </header>
+    ${chapter.memory ? memoryMap(chapter.memory) : ""}
     <div class="two-columns">
       <section class="stack" aria-label="Phương pháp và công thức">
         ${chapter.methods.map(([name,ref,condition,formula,algorithm,example,tip]) => `<article class="panel method">

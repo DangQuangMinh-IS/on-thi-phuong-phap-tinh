@@ -2,9 +2,30 @@ const chapters = [
   {
     id: 1, name: "Sai số", tag: "Nền tảng", pages: 23, color: "peach", cue: "Có một giá trị gần đúng và cần biết kết quả đáng tin đến đâu.",
     goal: "Tính được sai số, xác định hàng cuối đáng tin và truyền sai số qua một biểu thức.",
+    memory: {
+      prompt: "Bắt đầu từ độ lệch giữa số đúng và số gần đúng. Từ đó, hỏi độ lệch lớn bao nhiêu, đáng kể tới mức nào, ở hàng nào và đi qua phép tính ra sao.",
+      steps: [
+        ["Đo khoảng lệch", "eₐ = A − a → |eₐ| ≤ Δa → A ∈ [a − Δa, a + Δa].",
+          "A là số đúng, a là số gần đúng. Độ lệch eₐ có dấu. Lấy trị tuyệt đối để đo khoảng cách, rồi chọn Δa làm cận trên của khoảng cách đó."],
+        ["So với kích thước của số", "δa = Δa/|a|  ⇄  Δa = |a|δa, với a ≠ 0.",
+          "Tưởng tượng cùng lệch 5 cm khi đo một vật dài 2 m và một vật dài 10 m. Chia cho độ lớn của số đo để biết độ lệch chiếm bao nhiêu phần của số đo. Nhân δa với 100 để đổi sang phần trăm."],
+        ["So với nửa đơn vị của hàng", "Hàng 10ˢ đáng tin nếu Δa ≤ 10ˢ/2. Làm tròn gần nhất a → b thì |A − b| ≤ Δa + |a − b|.",
+          "Hàng phần trăm có bước 0,01, nên ngưỡng là 0,005. Ví dụ trang 11 có Δa = 0,0043, đạt ở hàng phần trăm nhưng vượt ngưỡng 0,0005 của hàng phần nghìn. Khi làm tròn, hình dung A → a → b. Chặng thứ hai dài |a − b| và tối đa bằng nửa bước làm tròn."],
+        ["Cho độ lệch đi qua phép tính", "Δu ≈ Σ |∂f/∂xᵢ|Δxᵢ, lấy đạo hàm tại các đầu vào gần đúng.",
+          "Đạo hàm riêng cho biết đầu ra nhạy đến đâu với từng đầu vào. Nhân độ nhạy với độ lệch của đầu vào đó, rồi cộng các mức đóng góp. Lấy trị tuyệt đối vì cần tính trường hợp các độ lệch cùng làm kết quả lệch về một phía. Với cộng và trừ, đạo hàm là ±1, nên Δ(x±y) = Δx + Δy là một cận chính xác."],
+        ["Chia cho đầu ra để được sai số tương đối", "δ(xy) ≈ δx + δy · δ(x/y) ≈ δx + δy · δ(xⁿ) ≈ |n|δx.",
+          "Tích có du = y dx + x dy. Chia độ lớn từng hạng cho |xy| thì còn Δx/|x| và Δy/|y|. Với thương, biến thiên tương đối có dấu trừ, nhưng khi lấy cận thì độ lớn vẫn cộng. Lũy thừa có du = nxⁿ⁻¹ dx, chia cho |xⁿ| để thấy số mũ trở thành hệ số. Đây là các ước lượng bậc nhất cho sai số nhỏ. Các mẫu phải khác 0."]
+      ],
+      reminder: "Cộng hoặc trừ thì cộng sai số tuyệt đối. Nhân hoặc chia thì cộng sai số tương đối bậc nhất. Lũy thừa thì nhân sai số tương đối với độ lớn của số mũ. Khi hiệu gần 0, chia cho một số rất nhỏ có thể làm sai số tương đối tăng mạnh.",
+      example: [
+        "Tính sai số của S = πR² (bài ở slide trang 21)",
+        "Cho R = 5,25 ± 0,001 và dùng π ≈ 3,14 với cận tuyệt đối 0,002. Tính giá trị gần đúng của S, rồi ước lượng sai số tương đối và tuyệt đối.",
+        "Mũ 2 cho δ(R²) ≈ 2δR. Tích với π cho δS ≈ δπ + 2δR = 0,002/3,14 + 2×0,001/5,25 ≈ 0,001018 = 0,102%. Giá trị gần đúng S ≈ 86,54625. Nhân lại với |S| để được ΔS ≈ 0,0881."
+      ]
+    },
     methods: [
       ["Sai số tuyệt đối và tương đối", "tr. 5–8", "Biết a ≈ A và cận tuyệt đối Δa. Để tính sai số tương đối theo slide, cần a ≠ 0.", "|A − a| ≤ Δa;  δa = Δa / |a|", "Viết khoảng [a − Δa, a + Δa]. Chia Δa cho |a| và nhân 100 nếu cần kết quả phần trăm.", "a = 8 ± 0,04 ⇒ A ∈ [7,96; 8,04] và δa = 0,5%.", "Bốn nguồn sai số trong slide là mô hình hóa, phương pháp, số liệu và tính toán. Quy tròn phát sinh khi rút gọn một số gần đúng."],
-      ["Chữ số đáng tin và quy tròn", "tr. 9–14", "Chữ số có nghĩa được đếm từ chữ số khác 0 đầu tiên. Độ tin cậy của chữ số phụ thuộc vào Δa.", "Hàng 10ˢ đáng tin nếu Δa ≤ 0,5 × 10ˢ.", "So Δa với nửa đơn vị từng hàng. Sau khi làm tròn a thành b, cộng thêm |b − a| vào cận tuyệt đối.", "Với 12,346 ± 0,003, hàng phần trăm đáng tin vì 0,003 ≤ 0,005. Làm tròn thành 12,35 cho cận mới 0,003 + 0,004 = 0,007.", "Giữ thêm chữ số trong bước trung gian, nhất là khi trừ hai số gần bằng nhau."],
+      ["Chữ số đáng tin và quy tròn", "tr. 9–14", "Theo quy ước trang 9, đếm chữ số có nghĩa từ chữ số khác 0 đầu tiên đến chữ số khác 0 cuối cùng, kể cả số 0 ở giữa. Ví dụ 2,740 có 3 chữ số có nghĩa. Độ tin cậy của từng hàng phụ thuộc vào Δa.", "Hàng 10ˢ đáng tin nếu Δa ≤ 0,5 × 10ˢ.", "So Δa với nửa đơn vị từng hàng. Sau khi làm tròn a thành b, cộng thêm |b − a| vào cận tuyệt đối.", "Với 12,346 ± 0,003, hàng phần trăm đáng tin vì 0,003 ≤ 0,005. Làm tròn thành 12,35 cho cận mới 0,003 + 0,004 = 0,007.", "Giữ thêm chữ số trong bước trung gian, nhất là khi trừ hai số gần bằng nhau."],
       ["Truyền sai số", "tr. 15–22", "Với biểu thức trơn và sai số đầu vào nhỏ, dùng vi phân để ước lượng ở bậc nhất.", "Δu ≈ Σ |∂u/∂xi| Δxi;  δ(xy) ≈ δx + δy;  δ(x/y) ≈ δx + δy.", "Tính các đạo hàm riêng tại giá trị gần đúng. Với tổng hoặc hiệu, cộng các cận tuyệt đối. Với thương, mẫu phải khác 0 và đủ xa 0 để ước lượng bậc nhất có ý nghĩa.", "S = πr², r = 3 ± 0,02, coi π chính xác. δS ≈ 2 × 0,02 / 3 = 1,33%.", "Khi x ≈ y, sai số tương đối của hiệu có thể lớn dù sai số tuyệt đối nhỏ."]
     ]
   },
